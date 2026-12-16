@@ -53,7 +53,7 @@ Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_gapless_loop_plus: ^0.0.13
+  flutter_gapless_loop_plus: ^0.0.15
 ```
 
 Then run:

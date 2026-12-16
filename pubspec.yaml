@@ -1,6 +1,6 @@
 name: flutter_gapless_loop_plus
 description: "Community fork of flutter_gapless_loop with Android and Windows compatibility fixes."
-version: 0.0.14
+version: 0.0.15
 homepage: https://github.com/AmrSalahDev/flutter_gapless_loop_plus
 repository: https://github.com/AmrSalahDev/flutter_gapless_loop_plus
 issue_tracker: https://github.com/AmrSalahDev/flutter_gapless_loop_plus/issues

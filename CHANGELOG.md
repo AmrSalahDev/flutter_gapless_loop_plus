@@ -1,3 +1,7 @@
+## 0.0.15
+
+* Updated the README installation example to use the current package version.
+
 ## 0.0.14
 
 * Fixed Windows builds with current Flutter and Visual Studio toolchains by reading method-call arguments through the current pointer API.
