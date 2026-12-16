@@ -14,7 +14,7 @@ typedef struct _FlutterGaplessLoopPluginClass FlutterGaplessLoopPluginClass;
 
 FLUTTER_PLUGIN_EXPORT GType flutter_gapless_loop_plus_plugin_get_type();
 
-FLUTTER_PLUGIN_EXPORT void flutter_gapless_loop_plus_plugin_register_with_registrar(
+FLUTTER_PLUGIN_EXPORT void flutter_gapless_loop_plugin_register_with_registrar(
     FlPluginRegistrar* registrar);
 
 G_END_DECLS

@@ -1,4 +1,4 @@
-#include "include/flutter_gapless_loop_plus/flutter_gapless_loop_plus_plugin.h"
+#include "include/flutter_gapless_loop_plus/flutter_gapless_loop_plugin.h"
 #include <flutter_linux/flutter_linux.h>
 #include <glib.h>
 #include <unistd.h>
@@ -517,7 +517,7 @@ static void flutter_gapless_loop_plus_plugin_class_init(FlutterGaplessLoopPlugin
 
 static void flutter_gapless_loop_plus_plugin_init(FlutterGaplessLoopPlugin*) {}
 
-void flutter_gapless_loop_plus_plugin_register_with_registrar(FlPluginRegistrar* registrar) {
+void flutter_gapless_loop_plugin_register_with_registrar(FlPluginRegistrar* registrar) {
     FlutterGaplessLoopPlugin* plugin = FLUTTER_GAPLESS_LOOP_PLUGIN(
         g_object_new(flutter_gapless_loop_plus_plugin_get_type(), nullptr));
     plugin->handler = new PluginHandler(registrar);

@@ -1,3 +1,10 @@
+## 0.0.14
+
+* Fixed Windows builds with current Flutter and Visual Studio toolchains by reading method-call arguments through the current pointer API.
+* Defined `NOMINMAX` to prevent Windows SDK macros from breaking standard-library `min` and `max`.
+* Explicitly converted Media Foundation stream identifiers to `DWORD` to avoid MSVC signedness warnings treated as errors.
+* Aligned Windows and Linux registration header names and symbols with Flutter's generated registrants.
+
 ## 0.0.13
 
 * Forked as `flutter_gapless_loop_plus`, retaining the upstream MIT license and platform implementations.

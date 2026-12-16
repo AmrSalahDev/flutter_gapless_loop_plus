@@ -1,4 +1,4 @@
-#include "include/flutter_gapless_loop_plus/flutter_gapless_loop_plus_plugin.h"
+#include "include/flutter_gapless_loop_plus/flutter_gapless_loop_plugin.h"
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -28,7 +28,8 @@ using MethodCall   = flutter::MethodCall<EncodableValue>;
 // ─── Argument helpers ─────────────────────────────────────────────────────────
 
 static const EncodableMap* ArgsMap(const MethodCall& call) {
-    return std::get_if<EncodableMap>(&call.arguments());
+    const EncodableValue* arguments = call.arguments();
+    return arguments ? std::get_if<EncodableMap>(arguments) : nullptr;
 }
 
 static const EncodableValue* Arg(const EncodableMap* m, const char* key) {

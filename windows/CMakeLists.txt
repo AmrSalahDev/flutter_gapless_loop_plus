@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.14)
-project(flutter_gapless_loop_plus_library VERSION 0.0.13)
+project(flutter_gapless_loop_plus_library VERSION 0.0.14)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -9,6 +9,7 @@ add_compile_definitions(
   _WIN32_WINNT=0x0A00
   WINVER=0x0A00
   INITGUID               # Defines GUIDs declared with DEFINE_GUID inline
+  NOMINMAX
 )
 
 set(PLUGIN_NAME flutter_gapless_loop_plus_plugin)

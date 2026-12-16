@@ -29,9 +29,14 @@ HRESULT AudioDecoder::Decode(const std::wstring& path, DecodedAudio& out) {
     HRESULT hr = MFCreateSourceReaderFromURL(path.c_str(), nullptr, &reader);
     if (FAILED(hr)) return hr;
 
+    const DWORD allStreams =
+        static_cast<DWORD>(MF_SOURCE_READER_ALL_STREAMS);
+    const DWORD firstAudioStream =
+        static_cast<DWORD>(MF_SOURCE_READER_FIRST_AUDIO_STREAM);
+
     // Enable only the first audio stream.
-    reader->SetStreamSelection(MF_SOURCE_READER_ALL_STREAMS, FALSE);
-    reader->SetStreamSelection(MF_SOURCE_READER_FIRST_AUDIO_STREAM, TRUE);
+    reader->SetStreamSelection(allStreams, FALSE);
+    reader->SetStreamSelection(firstAudioStream, TRUE);
 
     // Request decoded 32-bit float PCM output.
     ComPtr<IMFMediaType> outType;
@@ -39,13 +44,13 @@ HRESULT AudioDecoder::Decode(const std::wstring& path, DecodedAudio& out) {
     if (FAILED(hr)) return hr;
     outType->SetGUID(MF_MT_MAJOR_TYPE, MFMediaType_Audio);
     outType->SetGUID(MF_MT_SUBTYPE,    MFAudioFormat_Float);
-    hr = reader->SetCurrentMediaType(MF_SOURCE_READER_FIRST_AUDIO_STREAM,
+    hr = reader->SetCurrentMediaType(firstAudioStream,
                                      nullptr, outType.Get());
     if (FAILED(hr)) return hr;
 
     // Read the negotiated output format.
     ComPtr<IMFMediaType> actual;
-    reader->GetCurrentMediaType(MF_SOURCE_READER_FIRST_AUDIO_STREAM, &actual);
+    reader->GetCurrentMediaType(firstAudioStream, &actual);
 
     UINT32 sr = 0, ch = 0;
     actual->GetUINT32(MF_MT_AUDIO_SAMPLES_PER_SECOND, &sr);
@@ -57,7 +62,7 @@ HRESULT AudioDecoder::Decode(const std::wstring& path, DecodedAudio& out) {
     for (;;) {
         DWORD flags = 0;
         ComPtr<IMFSample> sample;
-        hr = reader->ReadSample(MF_SOURCE_READER_FIRST_AUDIO_STREAM,
+        hr = reader->ReadSample(firstAudioStream,
                                 0, nullptr, &flags, nullptr, &sample);
         if (FAILED(hr)) break;
         if (flags & MF_SOURCE_READERF_ENDOFSTREAM) break;

@@ -476,7 +476,6 @@ void LoopAudioEngine::OnDeviceChanged() {
 bool LoopAudioEngine::InitXAudio2() {
     TeardownXAudio2();
 
-    delete xfadeCallback_;
     xfadeCallback_ = new XfadeVoiceCallback(&xfadeHeadPending_);
 
     HRESULT hr = XAudio2Create(&xaudio2_, 0, XAUDIO2_DEFAULT_PROCESSOR);
@@ -516,7 +515,7 @@ void LoopAudioEngine::TeardownXAudio2() {
     if (voiceA_) { voiceA_->DestroyVoice(); voiceA_ = nullptr; }
     if (masterVoice_) { masterVoice_->DestroyVoice(); masterVoice_ = nullptr; }
     if (xaudio2_) { xaudio2_->Release(); xaudio2_ = nullptr; }
-    delete xfadeCallback_;
+    delete static_cast<XfadeVoiceCallback*>(xfadeCallback_);
     xfadeCallback_ = nullptr;
 }
 
