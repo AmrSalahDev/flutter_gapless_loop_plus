@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Read audio files from external storage (API ≤ 32) -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32"/>
+
+    <!-- Read audio files from media store (API 33+) -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
+
+</manifest>

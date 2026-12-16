@@ -1,0 +1,50 @@
+name: flutter_gapless_loop_plus
+description: "Community fork of flutter_gapless_loop with Android Gradle and legacy MP3 decoder compatibility fixes."
+version: 0.0.13
+homepage: https://github.com/AmrSalahDev/flutter_gapless_loop_plus
+repository: https://github.com/AmrSalahDev/flutter_gapless_loop_plus
+issue_tracker: https://github.com/AmrSalahDev/flutter_gapless_loop_plus/issues
+
+topics:
+  - audio
+  - loop
+  - music
+  - player
+  - avaudiosession
+
+environment:
+  sdk: ^3.12.0
+  flutter: '>=3.44.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_web_plugins:
+    sdk: flutter
+  web: ^1.1.0
+  http: ^1.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  plugin:
+    platforms:
+      ios:
+        pluginClass: FlutterGaplessLoopPlugin
+        sharedDarwinSource: true
+      android:
+        package: com.fluttergaplessloop
+        pluginClass: FlutterGaplessLoopPlugin
+      macos:
+        pluginClass: FlutterGaplessLoopPlugin
+        sharedDarwinSource: true
+      windows:
+        pluginClass: FlutterGaplessLoopPlugin
+      linux:
+        pluginClass: FlutterGaplessLoopPlugin
+      web:
+        pluginClass: FlutterGaplessLoopWeb
+        fileName: flutter_gapless_loop_plus_web.dart
