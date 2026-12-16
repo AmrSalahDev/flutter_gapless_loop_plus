@@ -1,3 +1,7 @@
+## 0.0.16
+
+* Added the runnable Flutter demo under `example/` so pub.dev can display the example and users can try the plugin.
+
 ## 0.0.15
 
 * Updated the README installation example to use the current package version.

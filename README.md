@@ -53,7 +53,7 @@ Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_gapless_loop_plus: ^0.0.15
+  flutter_gapless_loop_plus: ^0.0.16
 ```
 
 Then run:
@@ -61,6 +61,12 @@ Then run:
 ```sh
 flutter pub get
 ```
+
+## Example
+
+See [`example/lib/main.dart`](example/lib/main.dart) for a runnable demo with
+file loading, gapless looping, playback controls, EQ, filtering, BPM detection,
+and metronome controls.
 
 ### Swift Package Manager
 
